@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xbox Driver (xbox_driver) — Control4 Documentation</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --surface-alt: #f0f4f8;
+    --ink: #1b242c;
+    --muted: #526270;
+    --accent: #107c10;
+    --accent-dark: #0b5a0b;
+    --accent-soft: #e9f6ec;
+    --border: #d8e0e8;
+    --code-bg: #eef2f6;
+    --warn-bg: #fff8e6;
+    --warn-border: #e0a800;
+    --info-bg: #edf5ff;
+    --info-border: #2b74c7;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #0f161b 0%, #17271d 100%);
+    color: #f4f7fa;
+    border-radius: 10px;
+    padding: 24px 28px;
+    border-left: 6px solid #26c25b;
+    margin-bottom: 20px;
+  }
+  header.hero h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+  }
+  header.hero p {
+    margin: 0 0 14px;
+    color: #c9d6df;
+    font-size: 14px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #eaf2f8;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .pill.green {
+    background: rgba(38, 194, 91, 0.22);
+    border-color: rgba(38, 194, 91, 0.55);
+    color: #9ff5bc;
+  }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+  }
+  nav.toc strong {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  nav.toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+  }
+  h2 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent-soft);
+    font-size: 18px;
+    color: #112217;
+  }
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 15px;
+    color: #1b2e22;
+  }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 12px 20px; padding: 0; }
+  li { margin-bottom: 5px; }
+  code {
+    font-family: Consolas, Menlo, Monaco, "SFMono-Regular", monospace;
+    font-size: 12.5px;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #162430;
+  }
+  pre {
+    background: #141c22;
+    color: #e4edf5;
+    padding: 14px 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: Consolas, Menlo, Monaco, "SFMono-Regular", monospace;
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin: 10px 0 14px;
+  }
+  .callout {
+    border-radius: 6px;
+    padding: 11px 14px;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  .callout.info {
+    background: var(--info-bg);
+    border-left: 4px solid var(--info-border);
+  }
+  .callout.warn {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+  }
+  .callout.tip {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin: 10px 0 14px;
+  }
+  .card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .card h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: var(--accent-dark);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+  }
+  th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: #1f2e3a;
+  }
+  tr:nth-child(even) td {
+    background: #fafcfd;
+  }
+  .sec-row td {
+    background: var(--accent-soft) !important;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Xbox Driver for Control4 (<code>xbox_driver</code>)</h1>
+    <p>Clean-room, open-source, <strong>IP-only</strong> Control4 OS 3.4.1+ / OS 4 integration for Xbox Series X, Xbox Series S, and Xbox One with local SmartGlass UDP 5050 control, HTML5 Virtual Controller, Halo remote browsing &amp; favorites, and Xbox Live / XCCS HTTPS cloud features (including optional Cloud Wake / Sleep via Microsoft sign-in).</p>
+    <div class="meta-row">
+      <span class="pill green">Version 2.0.0</span>
+      <span class="pill">IP-Only Control</span>
+      <span class="pill">Creator: amathur20</span>
+      <span class="pill">Model: xbox_driver</span>
+      <span class="pill">Control4 OS 3.4.1+ / OS 4</span>
+      <span class="pill">License: Apache-2.0</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Documentation Sections">
+    <strong>Contents</strong>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#xbox-setup">Xbox Console Setup</a></li>
+      <li><a href="#composer-setup">Composer Pro Setup</a></li>
+      <li><a href="#wiring">3-Proxy Wiring &amp; Virtual Switcher</a></li>
+      <li><a href="#preview">Virtual Controller &amp; Preview Tab</a></li>
+      <li><a href="#properties">Properties Table</a></li>
+      <li><a href="#actions">Actions</a></li>
+      <li><a href="#commands">Programming Commands</a></li>
+      <li><a href="#events-variables">Events &amp; Variables</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1. OVERVIEW -->
+  <section id="overview">
+    <h2>1. Overview</h2>
+    <p><code>xbox_driver</code> is an <strong>IP-only</strong> Control4 OS 3.4.1+ and OS 4 driver providing bi-directional local SmartGlass (UDP 5050) and Xbox Live / XCCS HTTPS integration for Microsoft Xbox consoles. It pairs encrypted local IP control with a native 3-proxy Control4 design so dealers and homeowners get an effortless experience across <strong>Halo / Halo Touch remotes</strong>, <strong>SR-260 / Neeo remotes</strong>, <strong>T3 / T4 / T5 touchscreens</strong>, and the <strong>Control4 iOS / Android mobile app</strong>.</p>
+    <p>Local navigation, gamepad control, media playback, keyboard text entry, LAN wake, and automatic IP change recovery work out of the box on your network. Signing in to a Microsoft account (via scannable QR code or Composer Pro device code) unlocks optional Cloud Wake / Sleep / Restart over Xbox Live XCCS HTTPS, installed Games &amp; Apps browsing and launching, high-resolution Now Playing artwork, achievement alerts, friends lists with offline <em>Last seen</em> timestamps, 4-gamer presence tracking, and low-storage warnings.</p>
+  </section>
+
+  <!-- 2. FEATURES -->
+  <section id="features">
+    <h2>2. Key Features</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Local SmartGlass IP Control &amp; DHCP Recovery</h4>
+        <p>Encrypted UDP 5050 SmartGlass sessions (ephemeral NIST P-256 ECDH, AES-128-CBC, HMAC-SHA256) with automatic LAN discovery and Live ID-matched IP recovery when the console's IP changes.</p>
+      </div>
+      <div class="card">
+        <h4>HTML5 Virtual Controller &amp; Room Volume Dock</h4>
+        <p>Full controller pad (ABXY, D-pad, swipe touchpad, bumpers, triggers, <code>LS</code>/<code>RS</code>, View/Menu/Xbox), media transport strip, live Xbox <code>SystemText</code> keyboard entry, and an integrated Room Volume dock with clear disabled states when Xbox is not selected or the room has no volume control.</p>
+      </div>
+      <div class="card">
+        <h4>Halo Remote &amp; Navigator Favorites</h4>
+        <p>Native Media Service Proxy (<code>5001</code>) displays Games, Apps, and Now Playing directly on Halo remotes and Navigator screens, and lets users pin games or apps as Room Favorites.</p>
+      </div>
+      <div class="card">
+        <h4>Interactive Composer Pro Preview</h4>
+        <p>Inspect and test Controls, Games &amp; Apps, People, and QR Sign-In live inside Composer Pro's <strong>Preview</strong> tab without needing a physical touchscreen.</p>
+      </div>
+      <div class="card">
+        <h4>IP-Only Power Control (LAN + Xbox Cloud)</h4>
+        <p>Combines LAN SmartGlass wake (<code>0xDD02</code> unicast + broadcast) with Xbox Live XCCS cloud Wake/TurnOff/Reboot, local SmartGlass PowerOff, <code>Power Toggle</code>, and overnight <code>SystemUpdate</code> protection.</p>
+      </div>
+      <div class="card">
+        <h4>Xbox Live Telemetry &amp; Automation</h4>
+        <p>Persisted Achievement unlock events, friends list with offline <code>Last seen X ago</code> timestamps, 4 monitored gamers (showing <code>Not on the friends list</code> when unlinked), drive storage capacity warnings (+5 GB hysteresis), and multi-room Auto Room On / Off.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. XBOX CONSOLE SETUP -->
+  <section id="xbox-setup">
+    <h2>3. Xbox Console Setup</h2>
+    <p>Complete these steps on the Xbox console before running discovery in Composer Pro:</p>
+    <ol>
+      <li><strong>Set Power Mode to Sleep:</strong> Open <strong>Settings &rarr; General &rarr; Power options</strong> and select <strong>Sleep</strong>.
+        <div class="callout warn"><strong>Important (IP Wake Requirement):</strong> This driver is <strong>IP-only</strong> and wakes the console using both LAN SmartGlass (<code>0xDD02</code> unicast + broadcast) and Xbox Live XCCS cloud wake. When set to <em>Shutdown (energy saving)</em>, Xbox powers off its network interface and cannot wake over LAN or Cloud &mdash; keep <strong>Sleep</strong> enabled.</div>
+      </li>
+      <li><strong>Enable Remote Features:</strong> Open <strong>Settings &rarr; Devices &amp; connections &rarr; Remote features</strong> and enable <strong>Enable remote features</strong>.</li>
+      <li><strong>Configure Xbox App Connections:</strong> Inside <strong>Remote features &rarr; Xbox app preferences</strong>:
+        <ul>
+          <li>Choose <strong>Allow connections from any device</strong> if you want local IP control to work without requiring Microsoft Account sign-in.</li>
+          <li>Choose <strong>Only from profiles signed in on this Xbox</strong> for stricter security &mdash; then sign in with the matching Microsoft account in the driver so SmartGlass authenticates with your Xbox Live token.</li>
+        </ul>
+      </li>
+      <li><strong>Network Connection:</strong> Connect the Xbox to the same LAN/VLAN as the Control4 Director (wired Ethernet recommended). Assigning a DHCP reservation is good practice, though the driver automatically tracks IP changes by Live ID.</li>
+    </ol>
+  </section>
+
+  <!-- 4. COMPOSER PRO SETUP -->
+  <section id="composer-setup">
+    <h2>4. Composer Pro Driver Setup</h2>
+    <ol>
+      <li>Add <strong>Xbox (<code>xbox_driver</code>)</strong> to the desired room in Composer Pro.</li>
+      <li>Wire the AV outputs on <strong>Virtual Switcher</strong> (see <a href="#wiring">Section 5</a>).</li>
+      <li>Wake the Xbox console, open the driver's <strong>Actions</strong> tab, and click <strong>Discover Consoles</strong>. Alternatively, enter the console's IPv4 address in <code>Xbox IP Address</code> (and optionally its 16-hex <code>Live ID</code>).</li>
+      <li>Confirm <code>Connection</code> reads <code>Connected</code> and <code>Console Name</code>, <code>Console Model</code>, <code>OS Version</code>, and <code>Live ID</code> populate automatically.</li>
+      <li><strong>Microsoft Account Sign-In (Optional, Recommended):</strong>
+        <ul>
+          <li><strong>Mode 1 &mdash; Default Zero-Config Sign-In (Recommended):</strong> Leave <code>OAuth Client ID Override</code> blank. The driver uses Microsoft's public Xbox Entra ID v2 client ID (<code>1f907974-e22b-4810-a9de-d9647380c97e</code>) via Microsoft Entra ID v2 Device Code (<code>login.microsoftonline.com/consumers/oauth2/v2.0/devicecode</code> &amp; <code>/token</code>, scope <code>XboxLive.signin offline_access</code>, <code>RpsTicket=&quot;d=...&quot;</code>). Click <strong>Actions &rarr; Sign In</strong> (or tap the Account pill in the <strong>Preview</strong> tab / touchscreen for a scannable QR code), visit <code>https://www.microsoft.com/link</code>, enter the <code>Sign-In Code</code>, and approve.</li>
+          <li><strong>Mode 2 &mdash; Custom Client ID Override (Optional):</strong> Paste your own Azure Entra ID App Registration <strong>Application (client) ID</strong> (UUID format <code>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</code>, configured for <em>Personal Microsoft accounts only</em> with <em>Allow public client flows = Yes</em>) &mdash; or a legacy 16-hex Live Connect client ID if explicitly desired &mdash; into <code>OAuth Client ID Override</code>, then click <strong>Sign In</strong>.</li>
+          <li>If your Microsoft account has multiple Xbox consoles registered, select the target console in <code>Cloud Console</code>.</li>
+        </ul>
+      </li>
+      <li>Click <strong>File &rarr; Refresh Navigators</strong> so icons, Watch entries, and room visibility update across all Navigators.</li>
+    </ol>
+    <div class="callout info"><strong>Security &amp; Token Storage:</strong> OAuth refresh tokens and Xbox Live credentials are saved in Control4's encrypted <code>PersistData</code> store and refreshed automatically on a weekly keep-alive schedule. Tokens, device codes, and cryptographic keys are never written to logs or visible properties.</div>
+  </section>
+
+  <!-- 5. 3-PROXY WIRING -->
+  <section id="wiring">
+    <h2>5. 3-Proxy Wiring &amp; Virtual Switcher</h2>
+    <p>This IP-only driver declares <strong>three coordinated proxies</strong> so both native Halo/Watch browsing and the rich HTML5 Virtual Controller share a single AV signal path and inherit room volume automatically:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Proxy ID</th>
+          <th>Proxy Type</th>
+          <th>Name</th>
+          <th>Role &amp; Integrator Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>5001</code></td>
+          <td><code>media_service</code> (Primary)</td>
+          <td><strong>Xbox</strong></td>
+          <td>Provides native <strong>Games</strong>, <strong>Apps</strong>, <strong>Now Playing</strong>, and <strong>Room Favorites</strong> on Halo remotes, touchscreens, and mobile apps. Autobinds internally to <code>5003</code> &mdash; <em>do not manually wire AV connections here</em>.</td>
+        </tr>
+        <tr>
+          <td><code>5002</code></td>
+          <td><code>uibutton</code></td>
+          <td><strong>Xbox Controller</strong></td>
+          <td>Hosts the HTML5 WebView controller (<code>controller://driver/xbox_driver/remote/index.html?tab=remote</code>) on touchscreens and mobile apps. Visibility under Watch is managed by <code>Show Controller In Watch</code>. Autobinds internally via <code>RF_MINI_APP</code> to <code>5003</code>.</td>
+        </tr>
+        <tr>
+          <td><code>5003</code></td>
+          <td><code>avswitch</code></td>
+          <td><strong>Virtual Switcher</strong></td>
+          <td><strong>Single AV wiring anchor.</strong> Connect <code>Video Out</code> (<code>2000</code>, HDMI) and/or <code>Audio Out</code> (<code>4000</code>, Digital Optical / Stereo) to your TV, AVR, or Matrix. Automatically hidden from Navigators in every room.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre>5001 Xbox (media_service)       ──[autobind 2002→1002 HDMI, 4002→3002 Audio]──┐
+                                                                               ├──▶ 5003 Virtual Switcher
+5002 Xbox Controller (uibutton) ──[autobind 3105→3300 RF_MINI_APP]────────────┘        ├──▶ 2000 Video Out (HDMI)
+                                                                                       └──▶ 4000 Audio Out (Optical/Stereo)</pre>
+
+    <div class="callout tip"><strong>Show Controller In Watch:</strong> When set to <code>Yes</code> (default), the driver automatically shows <code>Xbox Controller</code> (<code>5002</code>) only in rooms where <code>Xbox</code> (<code>5001</code>) is visible under Watch (once per room, so manual Navigator visibility edits are preserved unless toggled <code>No</code> &rarr; <code>Yes</code>).</div>
+  </section>
+
+  <!-- 6. VIRTUAL CONTROLLER & PREVIEW TAB -->
+  <section id="preview">
+    <h2>6. Virtual Controller &amp; Interactive Preview Tab</h2>
+    <p><code>xbox_driver</code> includes a self-contained HTML5 Virtual Controller for touchscreens and mobile apps plus a custom <strong>Preview</strong> tab inside Composer Pro (<code>remote/preview.html</code>) so integrators can operate and verify the driver without a physical Control4 touchscreen.</p>
+    <ul>
+      <li><strong>Open As Switcher:</strong> Switch live between <strong>Controls</strong>, <strong>Games &amp; Apps</strong> (auto-refreshed on Controller open and tab selection), and <strong>People</strong> views, and toggle between compact phone/touchscreen framing.</li>
+      <li><strong>QR Code Sign-In:</strong> Click the Account badge in the Preview header to display a scannable Microsoft Device Code QR code directly inside Composer Pro.</li>
+      <li><strong>Visibility-Gated Lazy Loading:</strong> The Preview iframe does not connect until the Preview tab is actually visible, and all Preview commands carry a preview flag so simply opening Composer Pro <em>never</em> triggers <code>Opening Controls Turns On Room</code> or fires <code>Controls Tab Pressed</code>.</li>
+    </ul>
+
+    <h3>Room Volume Dock States</h3>
+    <p>The integrated Room Volume dock on the <strong>Controls</strong> tab mirrors the active Control4 room's audio endpoint and automatically disables/greys out controls with an explicit status message when volume adjustment is unavailable:</p>
+    <ul>
+      <li><strong>Active:</strong> Volume slider, Mute, and Volume &minus;/&plus; buttons are enabled when the Xbox is the active source in the room and the room has a configured volume endpoint.</li>
+      <li><strong><code>"The Xbox isn't selected in this room"</code>:</strong> Controls are greyed out whenever the room is powered off or currently watching/listening to a different source.</li>
+      <li><strong><code>"No Volume Control"</code>:</strong> Controls are greyed out when the Xbox is selected in a room that has no audio volume endpoint configured.</li>
+    </ul>
+
+    <h3>People Tab: Friends &amp; Monitored Gamers</h3>
+    <ul>
+      <li><strong>Offline Friends Timestamps:</strong> Online friends display their active title/presence, while offline friends display relative timestamps such as <code>Last seen just now</code>, <code>Last seen 15m ago</code>, <code>Last seen 2h ago</code>, or <code>Last seen 3d ago</code>.</li>
+      <li><strong>Monitored Gamers (<code>Gamer 1</code> &ndash; <code>Gamer 4</code>):</strong> Live presence cards track up to four accounts. If a configured gamertag is not on the signed-in account's friends list (and is not the signed-in account itself), its status explicitly reports <code>Not on the friends list</code>.</li>
+    </ul>
+  </section>
+
+  <!-- 7. PROPERTIES TABLE -->
+  <section id="properties">
+    <h2>7. Composer Pro Properties Reference</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Access</th>
+          <th>Description &amp; Options</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="sec-row"><td colspan="5">General / Diagnostics</td></tr>
+        <tr><td><code>Driver Version</code></td><td>STRING</td><td><code>2.0.0</code></td><td>Read-only</td><td>Installed driver version.</td></tr>
+        <tr><td><code>Debug Mode</code></td><td>LIST</td><td><code>Off</code></td><td>Read/Write</td><td><code>Off</code>, <code>Print</code>, <code>Log</code>, <code>Print and Log</code>.</td></tr>
+        <tr><td><code>Debug Level</code></td><td>LIST</td><td><code>Info</code></td><td>Read/Write</td><td><code>Error</code>, <code>Warn</code>, <code>Info</code>, <code>Debug</code>, <code>Trace</code>.</td></tr>
+
+        <tr class="sec-row"><td colspan="5">Setup</td></tr>
+        <tr><td><code>Xbox IP Address</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read/Write</td><td>Console IPv4 address. Populated by discovery and auto-updated on DHCP IP changes.</td></tr>
+        <tr><td><code>Console Name</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read-only</td><td>Friendly console name reported via SmartGlass / XCCS.</td></tr>
+        <tr><td><code>Console Model</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read-only</td><td>Detected model (<code>Xbox Series X</code>, <code>Xbox Series S</code>, <code>Xbox One X</code>, <code>Xbox One S</code>, <code>Xbox One</code>); selects matching Navigator icons.</td></tr>
+        <tr><td><code>OS Version</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read-only</td><td>Xbox OS build reported by SmartGlass <code>ConsoleStatus</code>.</td></tr>
+        <tr><td><code>Live ID</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read/Write</td><td>16-character hex Console Live ID (e.g., <code>FD00...</code>). Auto-discovered or manually entered; used for multi-console matching and IP recovery.</td></tr>
+        <tr><td><code>Connection</code></td><td>STRING</td><td><code>Disconnected</code></td><td>Read-only</td><td><code>Connected</code>, <code>Connecting</code>, <code>Asleep</code>, or <code>Disconnected</code>.</td></tr>
+        <tr><td><code>Power State</code></td><td>STRING</td><td><code>Unknown</code></td><td>Read-only</td><td>Observed console power state: <code>On</code>, <code>Asleep</code>, or <code>Unknown</code>.</td></tr>
+        <tr><td><code>Current App</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read-only</td><td>Active foreground game or application name.</td></tr>
+        <tr><td><code>Last Error</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read-only</td><td>Most recent plain-English diagnostic error message (empty when healthy).</td></tr>
+
+        <tr class="sec-row"><td colspan="5">Microsoft Account</td></tr>
+        <tr><td><code>OAuth Client ID Override</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read/Write</td><td>Leave blank to use Microsoft's public Xbox Entra ID v2 client ID (<code>1f907974-e22b-4810-a9de-d9647380c97e</code>, scope <code>XboxLive.signin offline_access</code>), or paste a custom Azure Entra ID App Registration UUID (or legacy 16-hex Live Connect client ID).</td></tr>
+        <tr><td><code>Account</code></td><td>STRING</td><td><code>Not signed in</code></td><td>Read-only</td><td>Current sign-in state (<code>Signed in as &lt;gamertag&gt;</code>, sign-in prompt, or auth error).</td></tr>
+        <tr><td><code>Sign-In Code</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read-only</td><td>Active OAuth Device Code while sign-in is in progress (hidden when idle).</td></tr>
+        <tr><td><code>Sign-In URL</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read-only</td><td>Direct verification URL (<code>https://www.microsoft.com/link?otc=...</code>, hidden when idle).</td></tr>
+        <tr><td><code>Cloud Console</code></td><td>DYNAMIC_LIST</td><td><em>(blank)</em></td><td>Read/Write</td><td>Selects the target console when the signed-in Microsoft account owns multiple Xboxes (auto-matches the current <code>Live ID</code> when available).</td></tr>
+        <tr><td><code>Storage</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read-only</td><td>Free space summary per storage drive (polled every 15 minutes and on Controller open).</td></tr>
+        <tr><td><code>Storage Warning Below</code></td><td>LIST</td><td><code>50 GB</code></td><td>Read/Write</td><td>Low-space alert threshold: <code>Off</code>, <code>25 GB</code>, <code>50 GB</code>, <code>100 GB</code>, <code>150 GB</code>, <code>200 GB</code>, <code>300 GB</code>. Recovery uses +5 GB hysteresis.</td></tr>
+        <tr><td><code>Last Achievement</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read-only</td><td>Most recently unlocked achievement since sign-in (persisted across Director reboots).</td></tr>
+
+        <tr class="sec-row"><td colspan="5">Gamers</td></tr>
+        <tr><td><code>Gamer 1</code> &ndash; <code>Gamer 4</code></td><td>DYNAMIC_LIST</td><td><code>(None)</code></td><td>Read/Write</td><td>Select the signed-in account or any Xbox friend to monitor (<code>Gamer 1</code> defaults to the signed-in user).</td></tr>
+        <tr><td><code>Gamer 1 Status</code> &ndash; <code>Gamer 4 Status</code></td><td>STRING</td><td><em>(blank)</em></td><td>Read-only</td><td>Live presence summary for each monitored gamer (polled every 30s, with local fast-path for the signed-in console). Displays <code>Not on the friends list</code> if a configured gamer is not on the signed-in account's friends list.</td></tr>
+
+        <tr class="sec-row"><td colspan="5">Power</td></tr>
+        <tr><td><code>Power On Method</code></td><td>LIST</td><td><code>Network and Cloud</code></td><td>Read/Write</td><td><code>Network and Cloud</code> (LAN SmartGlass <code>0xDD02</code> unicast + broadcast and Xbox Live XCCS cloud wake), <code>Network only</code>, or <code>Cloud only</code>. Requires console <strong>Sleep</strong> mode.</td></tr>
+        <tr><td><code>Room Off Turns Off Xbox</code></td><td>LIST</td><td><code>Yes</code></td><td>Read/Write</td><td><code>Yes</code> or <code>No</code> &mdash; controls whether turning off the last room watching Xbox puts the console to sleep.</td></tr>
+
+        <tr class="sec-row"><td colspan="5">Rooms</td></tr>
+        <tr><td><code>Auto Room On</code></td><td>LIST</td><td><code>Off</code></td><td>Read/Write</td><td><code>Off</code> or <code>On</code> &mdash; automatically turns on and selects Xbox in configured room(s) when the console wakes externally (suppresses background overnight updates).</td></tr>
+        <tr><td><code>Auto Room Off</code></td><td>LIST</td><td><code>Disabled</code></td><td>Read/Write</td><td><code>Disabled</code>, <code>Immediately</code>, <code>30 seconds</code>, <code>1 minute</code>, <code>5 minutes</code>, or <code>10 minutes</code> &mdash; powers off configured room(s) still watching Xbox after the console sleeps.</td></tr>
+        <tr><td><code>Auto Room(s) Select</code></td><td>DEVICE_SELECTOR</td><td><em>(blank)</em></td><td>Read/Write</td><td>Multi-select target room(s) for <code>Auto Room On</code> and <code>Auto Room Off</code> (falls back to the driver's own room if applicable).</td></tr>
+        <tr><td><code>Opening Controls Turns On Room</code></td><td>LIST</td><td><code>Yes</code></td><td>Read/Write</td><td><code>Yes</code> or <code>No</code> &mdash; opening <code>Xbox Controller</code> on a Navigator automatically selects Xbox in that room (never triggered by Composer Preview).</td></tr>
+        <tr><td><code>Show Controller In Watch</code></td><td>LIST</td><td><code>Yes</code></td><td>Read/Write</td><td><code>Yes</code> or <code>No</code> &mdash; automatically exposes <code>Xbox Controller</code> (<code>5002</code>) under Watch only in rooms where <code>Xbox</code> (<code>5001</code>) is visible.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. ACTIONS -->
+  <section id="actions">
+    <h2>8. Composer Pro Actions</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Action Name</th><th>Behavior</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td><code>Discover Consoles</code></td><td>Runs an immediate LAN broadcast + SSDP DIAL discovery scan and prints found consoles (IP, Live ID, name, anonymous support) to Lua output.</td></tr>
+        <tr><td>1</td><td><code>Sign In</code></td><td>Starts OAuth 2.0 Device Code sign-in and populates <code>Sign-In Code</code> and <code>Sign-In URL</code> (also shown as a QR code in the WebView / Preview).</td></tr>
+        <tr><td>2</td><td><code>Sign Out</code></td><td>Cancels active sign-in, wipes stored encrypted tokens, and clears cached cloud data (library, friends, storage, achievements).</td></tr>
+        <tr><td>3</td><td><code>Reconnect</code></td><td>Resets and re-establishes the local SmartGlass UDP 5050 session.</td></tr>
+        <tr><td>4</td><td><code>Refresh Games and Apps</code></td><td>Fetches the latest installed games/apps catalog from XCCS and resolves missing artwork via DisplayCatalog.</td></tr>
+        <tr><td>5</td><td><code>Display Games and Apps</code></td><td>Prints the cached games and apps catalog (names, Product IDs, types) to the Composer Lua output window.</td></tr>
+        <tr><td>6</td><td><code>Display Status</code></td><td>Prints a concise summary of connection, power, current app, account, storage, and monitored gamers.</td></tr>
+        <tr><td>7</td><td><code>Display Diagnostics</code></td><td>Prints sanitized transport, SmartGlass session, and HTTP queue diagnostics (secrets redacted).</td></tr>
+        <tr><td>8</td><td><code>Display Extended Diagnostics</code></td><td>Prints detailed timing, channel state, discovery history, room tracking, and polling cadence diagnostics.</td></tr>
+        <tr><td>9</td><td><code>Display Related Diagnostics</code></td><td>Prints related proxy bindings, room visibility states, and active WebView UI session metadata.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 9. PROGRAMMING COMMANDS -->
+  <section id="commands">
+    <h2>9. Programming Commands</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Command</th><th>Parameters</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>Power On</code></td><td><em>None</em></td><td>Wakes the Xbox over IP using the configured <code>Power On Method</code> (LAN SmartGlass <code>0xDD02</code> unicast + broadcast and/or Xbox Live XCCS cloud wake).</td></tr>
+        <tr><td>2</td><td><code>Power Off</code></td><td><em>None</em></td><td>Puts the Xbox to sleep via XCCS / SmartGlass (respects the <code>SystemUpdate</code> safety gate).</td></tr>
+        <tr><td>3</td><td><code>Power Toggle</code></td><td><em>None</em></td><td>Toggles console power over IP: powers off when currently <code>On</code>, or wakes the console when <code>Asleep</code> / <code>Off</code> / <code>Unknown</code>.</td></tr>
+        <tr><td>4</td><td><code>Restart</code></td><td><em>None</em></td><td>Reboots the Xbox console via XCCS <code>Power/Reboot</code>.</td></tr>
+        <tr><td>5</td><td><code>Go Home</code></td><td><em>None</em></td><td>Returns the console to the Xbox Home dashboard.</td></tr>
+        <tr><td>6</td><td><code>Press Button</code></td><td><code>Button</code>: <code>A</code>, <code>B</code>, <code>X</code>, <code>Y</code>, <code>Up</code>, <code>Down</code>, <code>Left</code>, <code>Right</code>, <code>View</code>, <code>Menu</code>, <code>Xbox button</code>, <code>LB</code>, <code>RB</code>, <code>LT</code>, <code>RT</code>, <code>LS</code>, <code>RS</code></td><td>Sends a discrete gamepad button press over SmartGlass IP.</td></tr>
+        <tr><td>7</td><td><code>Media Command</code></td><td><code>Command</code>: <code>Play</code>, <code>Pause</code>, <code>Play/Pause</code>, <code>Stop</code>, <code>Next</code>, <code>Previous</code>, <code>Fast Forward</code>, <code>Rewind</code>, <code>Channel Up</code>, <code>Channel Down</code></td><td>Sends a media playback transport command via SmartGlass <code>SystemMedia</code> (with XCCS cloud fallback).</td></tr>
+        <tr><td>8</td><td><code>Launch App</code></td><td><code>App</code> (dynamic picker populated from installed Games &amp; Apps)</td><td>Launches the selected game or app via XCCS.</td></tr>
+        <tr><td>9</td><td><code>Send Text</code></td><td><code>Text</code> (string), <code>Submit</code> (<code>True</code> / <code>False</code>)</td><td>Types text into an active Xbox on-screen keyboard prompt via SmartGlass <code>SystemText</code>, optionally submitting.</td></tr>
+        <tr><td>10</td><td><code>Reconnect</code></td><td><em>None</em></td><td>Forces a fresh SmartGlass local reconnection.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 10. EVENTS & VARIABLES -->
+  <section id="events-variables">
+    <h2>10. Events &amp; Variables Reference</h2>
+
+    <h3>Programming Events (31 Total)</h3>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Event Name</th><th>ID</th><th>Event Name</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>Console Woke</code></td><td>17</td><td><code>Gamer 1 Went Offline</code></td></tr>
+        <tr><td>2</td><td><code>Console Slept</code></td><td>18</td><td><code>Gamer 1 Started Gaming</code></td></tr>
+        <tr><td>3</td><td><code>App Changed</code></td><td>19</td><td><code>Gamer 1 Stopped Gaming</code></td></tr>
+        <tr><td>4</td><td><code>Game Started</code></td><td>20</td><td><code>Gamer 2 Came Online</code></td></tr>
+        <tr><td>5</td><td><code>Game Ended</code></td><td>21</td><td><code>Gamer 2 Went Offline</code></td></tr>
+        <tr><td>6</td><td><code>Did Not Wake</code></td><td>22</td><td><code>Gamer 2 Started Gaming</code></td></tr>
+        <tr><td>7</td><td><code>Sign-In Problem</code></td><td>23</td><td><code>Gamer 2 Stopped Gaming</code></td></tr>
+        <tr><td>8</td><td><code>Controls Tab Pressed</code></td><td>24</td><td><code>Gamer 3 Came Online</code></td></tr>
+        <tr><td>9</td><td><code>Xbox Selected</code></td><td>25</td><td><code>Gamer 3 Went Offline</code></td></tr>
+        <tr><td>10</td><td><code>Playback Started</code></td><td>26</td><td><code>Gamer 3 Started Gaming</code></td></tr>
+        <tr><td>11</td><td><code>Playback Paused</code></td><td>27</td><td><code>Gamer 3 Stopped Gaming</code></td></tr>
+        <tr><td>12</td><td><code>Playback Stopped</code></td><td>28</td><td><code>Gamer 4 Came Online</code></td></tr>
+        <tr><td>13</td><td><code>Achievement Unlocked</code></td><td>29</td><td><code>Gamer 4 Went Offline</code></td></tr>
+        <tr><td>14</td><td><code>Storage Low</code></td><td>30</td><td><code>Gamer 4 Started Gaming</code></td></tr>
+        <tr><td>15</td><td><code>Storage OK</code></td><td>31</td><td><code>Gamer 4 Stopped Gaming</code></td></tr>
+        <tr><td>16</td><td><code>Gamer 1 Came Online</code></td><td>&mdash;</td><td>&mdash;</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout info">
+      <strong>Event Ordering &amp; Cadence Notes:</strong>
+      <ul>
+        <li><strong>4-Gamer Presence &amp; Friends:</strong> Initial baseline poll populates variables silently without firing spurious events. Transitions preserve strict ordering (Offline &rarr; Gaming fires <code>Came Online</code> then <code>Started Gaming</code>; Gaming &rarr; Offline fires <code>Stopped Gaming</code> then <code>Went Offline</code>). Offline friends display relative <code>Last seen X ago</code> timestamps, and monitored gamers removed from the friends list report <code>Not on the friends list</code>.</li>
+        <li><strong>Achievements:</strong> Polled every 1 minute while a game is active and every 15 minutes otherwise. Unlocks earned before sign-in or older than 1 hour are ignored; simultaneous unlocks are queued 2 seconds apart so programming announcements never collide.</li>
+        <li><strong>Storage Hysteresis:</strong> Polled every 15 minutes (and on Controller open). Once <code>Storage Low</code> fires below <code>Storage Warning Below</code>, <code>Storage OK</code> requires free space to reach <em>threshold + 5 GB</em> to prevent alert flapping.</li>
+      </ul>
+    </div>
+
+    <h3>Runtime Device Variables (36 Total)</h3>
+    <table>
+      <thead>
+        <tr><th>Category</th><th>Variable Name</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td rowspan="7"><strong>Core &amp; Media (7)</strong></td><td><code>POWER_STATE</code></td><td>STRING</td><td><code>On</code>, <code>Asleep</code>, or <code>Unknown</code>.</td></tr>
+        <tr><td><code>AWAKE</code></td><td>BOOL</td><td><code>true</code> when the console is awake on the LAN.</td></tr>
+        <tr><td><code>LIVE_ID</code></td><td>STRING</td><td>Active console 16-hex Live ID.</td></tr>
+        <tr><td><code>CURRENT_APP</code></td><td>STRING</td><td>Foreground game or application name.</td></tr>
+        <tr><td><code>IS_GAMING</code></td><td>BOOL</td><td><code>true</code> when the foreground title is classified as a game (false on Home, Settings, Store, or media apps).</td></tr>
+        <tr><td><code>PLAYBACK_STATE</code></td><td>STRING</td><td><code>playing</code>, <code>paused</code>, <code>stopped</code>, <code>changing</code>, or <code>closed</code>.</td></tr>
+        <tr><td><code>MEDIA_TITLE</code></td><td>STRING</td><td>Current media title or game subtitle when available.</td></tr>
+
+        <tr><td rowspan="6"><strong>Account &amp; Achievements (6)</strong></td><td><code>GAMERSCORE</code></td><td>NUMBER</td><td>Signed-in account's total Gamerscore.</td></tr>
+        <tr><td><code>LAST_ACHIEVEMENT</code></td><td>STRING</td><td>Name of the most recently unlocked achievement.</td></tr>
+        <tr><td><code>LAST_ACHIEVEMENT_GAME</code></td><td>STRING</td><td>Game title for the last unlocked achievement.</td></tr>
+        <tr><td><code>LAST_ACHIEVEMENT_DESCRIPTION</code></td><td>STRING</td><td>Achievement unlock description.</td></tr>
+        <tr><td><code>LAST_ACHIEVEMENT_GAMERSCORE</code></td><td>NUMBER</td><td>Gamerscore value of the last unlocked achievement.</td></tr>
+        <tr><td><code>LAST_ACHIEVEMENT_RARITY</code></td><td>STRING</td><td>Unlock rarity percentage (e.g., <code>12.4%</code>).</td></tr>
+
+        <tr><td rowspan="3"><strong>Storage (3)</strong></td><td><code>STORAGE_FREE_GB</code></td><td>NUMBER</td><td>Free gigabytes on the default install drive.</td></tr>
+        <tr><td><code>STORAGE_FREE_PERCENT</code></td><td>NUMBER</td><td>Free space percentage on the default install drive.</td></tr>
+        <tr><td><code>STORAGE_LOW</code></td><td>BOOL</td><td><code>true</code> when below <code>Storage Warning Below</code> (with +5 GB recovery hysteresis).</td></tr>
+
+        <tr><td rowspan="5"><strong>4-Gamer Presence (20)<br><code>n = 1..4</code></strong></td><td><code>GAMER_n_GAMERTAG</code></td><td>STRING</td><td>Monitored gamertag in slot <code>n</code>.</td></tr>
+        <tr><td><code>GAMER_n_ONLINE</code></td><td>BOOL</td><td><code>true</code> when Gamer <code>n</code> is online.</td></tr>
+        <tr><td><code>GAMER_n_GAMING</code></td><td>BOOL</td><td><code>true</code> when Gamer <code>n</code> is actively playing a game.</td></tr>
+        <tr><td><code>GAMER_n_PLAYING</code></td><td>STRING</td><td>Title Gamer <code>n</code> is currently playing or using.</td></tr>
+        <tr><td><code>GAMER_n_DEVICE</code></td><td>STRING</td><td>Device Gamer <code>n</code> is active on (e.g., <code>Xbox Series X</code>, <code>Windows</code>, <code>Mobile</code>).</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 11. TROUBLESHOOTING -->
+  <section id="troubleshooting">
+    <h2>11. Troubleshooting</h2>
+    <table>
+      <thead>
+        <tr><th>Symptom</th><th>Cause &amp; Resolution</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Discover Consoles finds nothing</strong></td>
+          <td>Confirm the Xbox is awake, on the same VLAN/subnet as the Control4 Director, and <strong>Settings &rarr; Devices &amp; connections &rarr; Remote features</strong> is enabled. If UDP broadcast is blocked across VLANs, enter <code>Xbox IP Address</code> manually.</td>
+        </tr>
+        <tr>
+          <td><strong>Console refuses connection (Anonymous disabled)</strong></td>
+          <td>On the Xbox, either set <strong>Xbox app preferences</strong> to <em>Allow connections from any device</em>, or sign in to the matching Microsoft account in the driver so SmartGlass uses an authenticated XSTS session.</td>
+        </tr>
+        <tr>
+          <td><strong>Console does not wake (<code>Did Not Wake</code> fires)</strong></td>
+          <td>Verify <strong>Settings &rarr; General &rarr; Power options &rarr; Sleep</strong> is enabled on the Xbox (not <em>Shutdown</em>) and <strong>Remote features</strong> is enabled. Keep <code>Power On Method</code> set to <code>Network and Cloud</code> with Microsoft Account signed in so both LAN SmartGlass (<code>0xDD02</code> unicast + broadcast) and Xbox Live XCCS cloud wake are used.</td>
+        </tr>
+        <tr>
+          <td><strong>Room Volume dock is greyed out</strong></td>
+          <td><code>"The Xbox isn't selected in this room"</code> means the room is currently off or watching another source &mdash; select Xbox in that room to enable volume controls. <code>"No Volume Control"</code> means the room has no audio volume endpoint configured in Composer Pro.</td>
+        </tr>
+        <tr>
+          <td><strong>Gamer Status shows <code>Not on the friends list</code></strong></td>
+          <td>Xbox Live only allows presence queries for the signed-in account and accounts on its friends list. Add the gamertag as a friend on the signed-in Microsoft account or choose another friend in <code>Gamer 1</code>&ndash;<code>Gamer 4</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Microsoft Account sign-in fails or expires</strong></td>
+          <td>Re-run <strong>Actions &rarr; Sign In</strong> and complete the code before expiry. If using a custom Azure App Registration in <code>OAuth Client ID Override</code>, confirm <em>Personal Microsoft accounts only</em> and <em>Allow public client flows = Yes</em> are set. Clear <code>OAuth Client ID Override</code> to revert to the built-in default flow.</td>
+        </tr>
+        <tr>
+          <td><strong>Games &amp; Apps list is empty</strong></td>
+          <td>Sign in to your Microsoft Account, verify the correct console is selected under <code>Cloud Console</code>, and click <strong>Actions &rarr; Refresh Games and Apps</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Composer Preview or Touchscreen WebView appears blank</strong></td>
+          <td>Confirm the project runs Control4 OS <strong>3.4.1+</strong> and run <strong>File &rarr; Refresh Navigators</strong>. If an older WebView encounters a load error, the built-in boot watchdog displays diagnostic details automatically.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 12. FAQ -->
+  <section id="faq">
+    <h2>12. Frequently Asked Questions</h2>
+    <h3>Do I have to sign in with a Microsoft Account?</h3>
+    <p>No. Local SmartGlass IP control (buttons, D-pad, media transport, keyboard text input, power state monitoring, LAN wake, and DHCP IP recovery) works without signing in, provided the Xbox allows connections from any device. Signing in unlocks optional Xbox Live XCCS Cloud Wake / Sleep / Restart, installed Games &amp; Apps launching, Artwork, Achievements, Friends, 4-Gamer monitoring, and Storage warnings.</p>
+
+    <h3>Can I control multiple Xbox consoles in the same Control4 project?</h3>
+    <p>Yes. Add one instance of <code>xbox_driver</code> per console. Each driver claims its own unique <code>Live ID</code> during discovery so IP recovery never confuses consoles, and you can select each console individually via the <code>Cloud Console</code> property.</p>
+
+    <h3>Does this work with Control4 Halo and Halo Touch remotes?</h3>
+    <p>Yes. Proxy <code>5001</code> (<code>media_service</code>) exposes Games, Apps, Now Playing, and Room Favorites natively on Halo remotes, while hardware D-pad, Select, Back, Menu, Guide, and transport keys map directly to Xbox SmartGlass commands.</p>
+
+    <h3>Will overnight Xbox system updates turn on my TV/room?</h3>
+    <p>No. <code>Auto Room On</code> filters out brief background update wakes when no active user title is running, and <code>Power Off</code> honors Xbox's <code>SystemUpdate</code> state so updates are never interrupted mid-install.</p>
+
+    <h3>Which Xbox models are supported?</h3>
+    <p>Xbox Series X, Xbox Series S, Xbox One X, Xbox One S, and original Xbox One running current Xbox system software. Navigator icons automatically adapt to Series X, Series S, or generic Xbox models.</p>
+  </section>
+
+  <footer>
+    <strong>xbox_driver v2.0.0</strong> &mdash; Copyright &copy; 2026 amathur20 &bull; Licensed under the Apache License, Version 2.0.<br>
+    Built with open-source foundation contributions from Cory Fair (<code>corytron/c4-xbox-driver</code>, Apache-2.0) and SmartGlass protocol documentation from OpenXbox (<code>xbox-smartglass-core-python</code>, MIT).<br>
+    Xbox, Xbox Series X, Xbox Series S, Xbox One, and Xbox Live are trademarks of Microsoft Corporation. Control4, Composer Pro, and Halo are trademarks of Snap One, LLC.
+  </footer>
+
+</div>
+</body>
+</html>

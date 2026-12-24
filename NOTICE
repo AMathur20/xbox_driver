@@ -1,0 +1,57 @@
+xbox_driver — Clean-Room Control4 Xbox Driver
+Copyright 2026 amathur20
+
+Licensed under the Apache License, Version 2.0; see the LICENSE file for
+complete terms and conditions.
+
+-------------------------------------------------------------------------------
+Third-Party & Upstream Attributions
+-------------------------------------------------------------------------------
+
+1. c4-xbox-driver (Starter Foundation)
+   https://github.com/corytron/c4-xbox-driver
+   Copyright 2026 Cory Fair
+   Licensed under the Apache License, Version 2.0.
+
+   This driver builds upon and substantially extends the open-source
+   Control4 Xbox driver foundation created by Cory Fair, including core
+   SmartGlass UDP 5050 framing/cryptography, local presence/discovery/DHCP
+   recovery, OAuth2/XSTS/XCCS authentication and power management foundations,
+   and DriverWorks test harness patterns. All modified and newly authored
+   modules carry original clean-room implementations for IP-only 3-proxy
+   MSP/WebView integration, MediaState/SystemText handling, Xbox Live cloud
+   APIs (catalog, social, 4-gamer presence, achievements, storage), HTML5
+   controller UI, Composer Pro preview, icons, and documentation.
+
+2. xbox-smartglass-core-python (Protocol Reference & Dev Test Tooling)
+   https://github.com/OpenXbox/xbox-smartglass-core-python
+   Copyright (c) 2020 OpenXbox
+   Licensed under the MIT License.
+
+   The Xbox SmartGlass wire protocol (discovery, session handshake,
+   encryption, channel framing, and message structures) was studied from
+   OpenXbox's public protocol documentation and xbox-smartglass-core-python
+   reference implementation (including the official app captures in its test
+   data, which were also used upstream in c4-xbox-driver to generate the test
+   vectors in tests/fixtures/sg_vectors.lua). The Lua protocol implementation
+   in src/xbox_driver/xbox/sg.lua is original Lua written from that protocol
+   specification; no code from xbox-smartglass-core-python is copied into
+   or shipped inside the Control4 .c4z driver package.
+
+3. Test Keys Notice
+   Any fixed private keys present in test fixtures (including
+   tests/fixtures/sg_vectors.lua) or development scripts under tests/ or
+   tools/ exist solely for deterministic unit-test reproducibility. They are
+   never shipped in or used by the runtime driver, which generates a fresh
+   ephemeral NIST P-256 key pair for every session.
+
+-------------------------------------------------------------------------------
+Trademark Notice
+-------------------------------------------------------------------------------
+
+Xbox, Xbox Series X, Xbox Series S, Xbox One, Xbox Live, Microsoft, and
+Microsoft Entra ID are trademarks of the Microsoft group of companies.
+Control4, Composer, Composer Pro, Halo, and DriverWorks are trademarks of
+Snap One, LLC. These names are used strictly to identify compatibility.
+This open-source project is not affiliated with, endorsed by, or supported
+by Microsoft Corporation or Snap One, LLC.

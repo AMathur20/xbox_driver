@@ -1,0 +1,10 @@
+-- Busted configuration for Control4 Xbox Series X driver (xbox_driver).
+return {
+	_all = {
+		lpath = "src/xbox_driver/?.lua;src/?.lua;tests/?.lua;tests/helpers/?.lua;tests/fixtures/?.lua",
+	},
+	default = {
+		ROOT = { "tests/spec" },
+		pattern = "_spec",
+	},
+}

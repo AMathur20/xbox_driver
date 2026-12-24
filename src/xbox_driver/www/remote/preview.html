@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Xbox Controller — Composer Pro Preview</title>
+  <style>
+    :root {
+      --bg: #0c1016;
+      --bar: #141b25;
+      --elev: #1d2635;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f2f5fa;
+      --muted: #93a1b7;
+      --green: #107c10;
+      --green-bright: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    .preview-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: #0d121a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .seg-btn:hover { color: var(--text); }
+
+    .seg-btn.is-active {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .pill.is-live {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+    .pill.is-live .dot { background: var(--amber); }
+
+    .pill.is-ok {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #bbf7d0;
+    }
+    .pill.is-ok .dot { background: var(--green-bright); }
+
+    .pill.is-err {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .pill.is-err .dot { background: var(--red); }
+
+    .tool-btn {
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover { background: #263347; }
+
+    .diag-drawer {
+      display: none;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 8px 14px;
+      background: #101620;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .diag-drawer.is-open { display: flex; }
+    .diag-drawer strong { color: var(--text); }
+
+    .stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #15221b 0%, var(--bg) 55%);
+      position: relative;
+    }
+
+    .device-bezel {
+      background: #06080c;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform-origin: center center;
+    }
+
+    .device-bezel.is-fit {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+    }
+
+    .nav-sim-bar {
+      height: 30px;
+      padding: 0 12px;
+      background: #0c1017;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .preview-frame {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #0b0f14;
+      display: block;
+    }
+
+    .gated-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 28px;
+      color: var(--muted);
+      max-width: 360px;
+    }
+
+    .gated-placeholder h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .gated-placeholder p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-shell">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <span class="toolbar-label">Open as</span>
+        <div class="seg-group" role="group" aria-label="Open as tab">
+          <button type="button" class="seg-btn is-active" data-open-tab="remote">Controls</button>
+          <button type="button" class="seg-btn" data-open-tab="games">Games &amp; Apps</button>
+          <button type="button" class="seg-btn" data-open-tab="people">People</button>
+        </div>
+
+        <span class="toolbar-label" style="margin-left:6px">Frame</span>
+        <div class="seg-group" role="group" aria-label="Viewport preset">
+          <button type="button" class="seg-btn is-active" data-preset="t5">Touchscreen</button>
+          <button type="button" class="seg-btn" data-preset="phone">Phone</button>
+          <button type="button" class="seg-btn" data-preset="fit">Fit</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="pill is-live" title="Buttons sent here control your real Xbox; Preview mode will not auto-turn on the room.">
+          <span class="dot"></span>
+          <span>Live &mdash; controls real Xbox</span>
+        </span>
+        <span id="conn-pill" class="pill">
+          <span class="dot"></span>
+          <span id="conn-pill-text">Waiting...</span>
+        </span>
+        <span id="auth-pill" class="pill">
+          <span class="dot"></span>
+          <span id="auth-pill-text">Account: --</span>
+        </span>
+        <button type="button" id="diag-toggle-btn" class="tool-btn">Status</button>
+        <button type="button" id="reload-btn" class="tool-btn">Reload</button>
+      </div>
+    </div>
+
+    <div id="diag-drawer" class="diag-drawer">
+      <span>Console: <strong id="d-console">--</strong></span>
+      <span>IP: <strong id="d-ip">--</strong></span>
+      <span>Live ID: <strong id="d-liveid">--</strong></span>
+      <span>Power: <strong id="d-power">--</strong></span>
+      <span>Now Playing: <strong id="d-np">--</strong></span>
+      <span>Storage: <strong id="d-storage">--</strong></span>
+      <span>Transport: <strong id="d-transport">--</strong></span>
+    </div>
+
+    <div id="stage" class="stage">
+      <div id="gated-msg" class="gated-placeholder">
+        <h2>Preview Paused While Tab Is Hidden</h2>
+        <p>Composer Pro Preview delays loading until this tab is visible so inspecting the driver never wakes your Xbox or room.</p>
+      </div>
+
+      <div id="bezel" class="device-bezel" style="display:none">
+        <div class="nav-sim-bar">
+          <span id="sim-bar-title">Control4 Navigator &middot; 1280&times;800</span>
+          <span id="sim-bar-right">Xbox Controller</span>
+        </div>
+        <iframe id="preview-iframe" class="preview-frame" title="Xbox Controller Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var PRESETS = {
+        t5: { width: 1280, height: 800, label: 'Control4 Touchscreen · 1280×800' },
+        phone: { width: 390, height: 844, label: 'Control4 Mobile · 390×844' },
+        fit: { width: 0, height: 0, label: 'Responsive Fit' }
+      };
+
+      var selfParams = new URLSearchParams(window.location.search || '');
+      var mockFlag = selfParams.get('mock') === '1';
+      var activeTab = selfParams.get('tab') || 'remote';
+      if (activeTab !== 'remote' && activeTab !== 'games' && activeTab !== 'people') {
+        activeTab = 'remote';
+      }
+      var activePreset = 't5';
+      var iframeMounted = false;
+
+      var stageEl = document.getElementById('stage');
+      var bezelEl = document.getElementById('bezel');
+      var gatedEl = document.getElementById('gated-msg');
+      var iframeEl = document.getElementById('preview-iframe');
+      var simTitleEl = document.getElementById('sim-bar-title');
+      var connPill = document.getElementById('conn-pill');
+      var connPillText = document.getElementById('conn-pill-text');
+      var authPill = document.getElementById('auth-pill');
+      var authPillText = document.getElementById('auth-pill-text');
+      var diagDrawer = document.getElementById('diag-drawer');
+
+      function buildIframeUrl(tab) {
+        // Never copy apitoken into iframe URL; index.html reads it from window.parent.location.search
+        var qs = 'preview=1&tab=' + encodeURIComponent(tab) + '&t=' + Date.now();
+        if (mockFlag) qs += '&mock=1';
+        return 'index.html?' + qs;
+      }
+
+      function layoutBezel() {
+        if (!iframeMounted) return;
+        var preset = PRESETS[activePreset] || PRESETS.t5;
+        simTitleEl.textContent = preset.label;
+
+        if (activePreset === 'fit') {
+          bezelEl.classList.add('is-fit');
+          bezelEl.style.width = '';
+          bezelEl.style.height = '';
+          bezelEl.style.transform = '';
+          return;
+        }
+
+        bezelEl.classList.remove('is-fit');
+        var availW = Math.max(240, stageEl.clientWidth - 32);
+        var availH = Math.max(240, stageEl.clientHeight - 32);
+        var totalH = preset.height + 30;
+        var scale = Math.min(1, availW / preset.width, availH / totalH);
+
+        bezelEl.style.width = preset.width + 'px';
+        bezelEl.style.height = totalH + 'px';
+        bezelEl.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      }
+
+      function mountIframeIfVisible() {
+        if (iframeMounted) return;
+        if (document.visibilityState !== 'visible') return;
+        iframeMounted = true;
+        gatedEl.style.display = 'none';
+        bezelEl.style.display = 'flex';
+        iframeEl.src = buildIframeUrl(activeTab);
+        layoutBezel();
+      }
+
+      function syncTabButtons() {
+        var btns = document.querySelectorAll('[data-open-tab]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('is-active', btns[i].getAttribute('data-open-tab') === activeTab);
+        }
+      }
+
+      function syncPresetButtons() {
+        var btns = document.querySelectorAll('[data-preset]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('is-active', btns[i].getAttribute('data-preset') === activePreset);
+        }
+      }
+
+      // Open As switcher
+      var tabBtns = document.querySelectorAll('[data-open-tab]');
+      for (var i = 0; i < tabBtns.length; i++) {
+        tabBtns[i].addEventListener('click', function () {
+          activeTab = this.getAttribute('data-open-tab');
+          syncTabButtons();
+          if (iframeMounted && iframeEl.contentWindow) {
+            try {
+              iframeEl.contentWindow.postMessage(
+                { type: 'XBOX_PREVIEW_TAB', tab: activeTab },
+                window.location.origin
+              );
+            } catch (e) {
+              iframeEl.src = buildIframeUrl(activeTab);
+            }
+          }
+        });
+      }
+
+      // Frame preset switcher
+      var presetBtns = document.querySelectorAll('[data-preset]');
+      for (var j = 0; j < presetBtns.length; j++) {
+        presetBtns[j].addEventListener('click', function () {
+          activePreset = this.getAttribute('data-preset');
+          syncPresetButtons();
+          layoutBezel();
+        });
+      }
+
+      document.getElementById('diag-toggle-btn').addEventListener('click', function () {
+        diagDrawer.classList.toggle('is-open');
+        layoutBezel();
+      });
+
+      document.getElementById('reload-btn').addEventListener('click', function () {
+        if (document.visibilityState === 'visible') {
+          iframeMounted = true;
+          gatedEl.style.display = 'none';
+          bezelEl.style.display = 'flex';
+          iframeEl.src = buildIframeUrl(activeTab);
+          layoutBezel();
+        }
+      });
+
+      // Receive live status updates from embedded index.html
+      window.addEventListener('message', function (ev) {
+        if (ev.origin !== window.location.origin) return;
+        if (!ev.data || ev.data.type !== 'XBOX_PREVIEW_STATUS' || !ev.data.status) return;
+        var st = ev.data.status;
+
+        if (st.tab && st.tab !== activeTab) {
+          activeTab = st.tab;
+          syncTabButtons();
+        }
+
+        connPill.className = 'pill';
+        if (st.authExpired) {
+          connPill.classList.add('is-err');
+          connPillText.textContent = 'Session Expired';
+        } else if (st.connection === 'Connected' || st.powerState === 'On') {
+          connPill.classList.add('is-ok');
+          connPillText.textContent = (st.deviceName || 'Xbox') + ' · ' + (st.connection || 'On');
+        } else if (st.powerState === 'Asleep') {
+          connPill.classList.add('is-live');
+          connPillText.textContent = (st.deviceName || 'Xbox') + ' · Asleep';
+        } else {
+          connPillText.textContent = st.connection || st.transportMode || 'Disconnected';
+        }
+
+        authPill.className = 'pill';
+        if (st.authStatus === 'ok') {
+          authPill.classList.add('is-ok');
+          authPillText.textContent = st.gamertag || 'Signed In';
+        } else if (st.authStatus === 'code') {
+          authPill.classList.add('is-live');
+          authPillText.textContent = 'Sign-In Code Active';
+        } else if (st.authStatus === 'needed') {
+          authPill.classList.add('is-err');
+          authPillText.textContent = 'Sign-In Needed';
+        } else {
+          authPillText.textContent = 'Not Signed In';
+        }
+
+        document.getElementById('d-console').textContent = (st.deviceName || '--') + (st.model ? ' (' + st.model + ')' : '');
+        document.getElementById('d-ip').textContent = st.ip || '--';
+        document.getElementById('d-liveid').textContent = st.liveId || '--';
+        document.getElementById('d-power').textContent = st.powerState || '--';
+        document.getElementById('d-np').textContent = st.nowPlaying || '--';
+        document.getElementById('d-storage').textContent = st.storageText || '--';
+        document.getElementById('d-transport').textContent = st.transportMessage || st.transportMode || '--';
+      });
+
+      window.addEventListener('resize', layoutBezel);
+      document.addEventListener('visibilitychange', mountIframeIfVisible);
+
+      syncTabButtons();
+      syncPresetButtons();
+      // Strict visibility gating: only mount iframe if tab is visible right now
+      mountIframeIfVisible();
+    })();
+  </script>
+</body>
+</html>

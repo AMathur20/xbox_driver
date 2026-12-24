@@ -1,0 +1,955 @@
+<!-- Modified 2026 by amathur20 from corytron/c4-xbox-driver (Copyright 2026 Cory Fair, Apache-2.0): expanded to IP-only 3-proxy architecture (media_service, uibutton WebView, avswitch), Composer Preview, and Xbox Live/XCCS controls. -->
+<devicedata>
+	<copyright>Copyright 2026 amathur20. Derived in part from corytron/c4-xbox-driver (Copyright 2026 Cory Fair). Licensed under Apache-2.0. Not affiliated with, endorsed by, or sponsored by Microsoft or Snap One. Xbox, Xbox Series X, and Xbox Series S are trademarks of Microsoft Corporation.</copyright>
+	<creator>amathur20</creator>
+	<manufacturer>Microsoft</manufacturer>
+	<name>Xbox</name>
+	<model>xbox_driver</model>
+	<created>12/22/2026 12:00 PM</created>
+	<modified>12/22/2026 12:00 PM</modified>
+	<version>200</version>
+	<small image_source="c4z">icons/device_sm.gif</small>
+	<large image_source="c4z">icons/device_lg.gif</large>
+	<control>lua_gen</control>
+	<controlmethod>ip</controlmethod>
+	<driver>DriverWorks</driver>
+	<composer_categories>
+		<category>Audio/Video</category>
+		<category>Gaming</category>
+	</composer_categories>
+	<minimum_os_version>3.4.1</minimum_os_version>
+
+	<proxies qty="3">
+		<proxy proxybindingid="5001" primary="True" name="Xbox" image_source="c4z" small_image="icons/device_sm.gif" large_image="icons/device_lg.gif">media_service</proxy>
+		<proxy proxybindingid="5002" name="Xbox Controller" image_source="c4z" small_image="icons/device_sm.gif" large_image="icons/device_lg.gif">uibutton</proxy>
+		<proxy proxybindingid="5003" name="Virtual Switcher" image_source="c4z" small_image="icons/device_sm.gif" large_image="icons/device_lg.gif">avswitch</proxy>
+	</proxies>
+
+	<capabilities>
+		<!-- Primary Media Service Proxy (5001) -->
+		<media_type>2</media_type>
+		<ui_selects_device>True</ui_selects_device>
+		<hide_in_media>False</hide_in_media>
+		<can_scan_media>False</can_scan_media>
+		<list_no_autoselect>True</list_no_autoselect>
+		<list_nav_page_size>1000</list_nav_page_size>
+		<has_discrete_volume_control>False</has_discrete_volume_control>
+		<has_discrete_mute_control>False</has_discrete_mute_control>
+		<has_up_down_volume_control>False</has_up_down_volume_control>
+		<has_toggle_mute_control>False</has_toggle_mute_control>
+		<has_digital_audio>False</has_digital_audio>
+
+		<!-- WebView Experience Button Proxy (5002) -->
+		<web_view_url proxybindingid="5002">controller://driver/xbox_driver/remote/index.html?tab=remote</web_view_url>
+		<mobile_web_view_enabled>True</mobile_web_view_enabled>
+
+		<!-- Hidden Virtual AV Switcher Proxy (5003) -->
+		<hide_in_media proxybindingid="5003">True</hide_in_media>
+		<hide_in_list_nav proxybindingid="5003">False</hide_in_list_nav>
+		<ui_selects_device proxybindingid="5003">False</ui_selects_device>
+		<can_select proxybindingid="5003">True</can_select>
+		<can_scan_media proxybindingid="5003">False</can_scan_media>
+		<has_feedback proxybindingid="5003">True</has_feedback>
+		<has_discrete_input_select proxybindingid="5003">True</has_discrete_input_select>
+		<has_discrete_channel_select proxybindingid="5003">False</has_discrete_channel_select>
+		<media_type proxybindingid="5003">2</media_type>
+		<has_discrete_volume_control proxybindingid="5003">False</has_discrete_volume_control>
+		<has_discrete_mute_control proxybindingid="5003">False</has_discrete_mute_control>
+		<has_up_down_volume_control proxybindingid="5003">False</has_up_down_volume_control>
+		<has_toggle_mute_control proxybindingid="5003">False</has_toggle_mute_control>
+		<has_digital_audio proxybindingid="5003">False</has_digital_audio>
+
+		<!-- Navigator Dynamic Icons: Proxy 5001 (Xbox MSP) -->
+		<navigator_display_option proxybindingid="5001">
+			<display_icons>
+				<Icon width="300" height="300">controller://driver/xbox_driver/icons/300x300/xbox.png</Icon>
+				<Icon width="90" height="90">controller://driver/xbox_driver/icons/90x90/xbox.png</Icon>
+				<Icon width="70" height="70">controller://driver/xbox_driver/icons/70x70/xbox.png</Icon>
+				<state id="xbox">
+					<Icon width="300" height="300">controller://driver/xbox_driver/icons/300x300/xbox.png</Icon>
+					<Icon width="90" height="90">controller://driver/xbox_driver/icons/90x90/xbox.png</Icon>
+					<Icon width="70" height="70">controller://driver/xbox_driver/icons/70x70/xbox.png</Icon>
+				</state>
+				<state id="xbox_series_x">
+					<Icon width="300" height="300">controller://driver/xbox_driver/icons/300x300/xbox_series_x.png</Icon>
+					<Icon width="90" height="90">controller://driver/xbox_driver/icons/90x90/xbox_series_x.png</Icon>
+					<Icon width="70" height="70">controller://driver/xbox_driver/icons/70x70/xbox_series_x.png</Icon>
+				</state>
+				<state id="xbox_series_s">
+					<Icon width="300" height="300">controller://driver/xbox_driver/icons/300x300/xbox_series_s.png</Icon>
+					<Icon width="90" height="90">controller://driver/xbox_driver/icons/90x90/xbox_series_s.png</Icon>
+					<Icon width="70" height="70">controller://driver/xbox_driver/icons/70x70/xbox_series_s.png</Icon>
+				</state>
+			</display_icons>
+		</navigator_display_option>
+
+		<!-- Navigator Dynamic Icons: Proxy 5002 (Xbox Controller UIButton) -->
+		<navigator_display_option proxybindingid="5002">
+			<display_icons>
+				<Icon width="300" height="300">controller://driver/xbox_driver/icons/300x300/xbox.png</Icon>
+				<Icon width="90" height="90">controller://driver/xbox_driver/icons/90x90/xbox.png</Icon>
+				<Icon width="70" height="70">controller://driver/xbox_driver/icons/70x70/xbox.png</Icon>
+				<state id="xbox">
+					<Icon width="300" height="300">controller://driver/xbox_driver/icons/300x300/xbox.png</Icon>
+					<Icon width="90" height="90">controller://driver/xbox_driver/icons/90x90/xbox.png</Icon>
+					<Icon width="70" height="70">controller://driver/xbox_driver/icons/70x70/xbox.png</Icon>
+				</state>
+				<state id="xbox_series_x">
+					<Icon width="300" height="300">controller://driver/xbox_driver/icons/300x300/xbox_series_x.png</Icon>
+					<Icon width="90" height="90">controller://driver/xbox_driver/icons/90x90/xbox_series_x.png</Icon>
+					<Icon width="70" height="70">controller://driver/xbox_driver/icons/70x70/xbox_series_x.png</Icon>
+				</state>
+				<state id="xbox_series_s">
+					<Icon width="300" height="300">controller://driver/xbox_driver/icons/300x300/xbox_series_s.png</Icon>
+					<Icon width="90" height="90">controller://driver/xbox_driver/icons/90x90/xbox_series_s.png</Icon>
+					<Icon width="70" height="70">controller://driver/xbox_driver/icons/70x70/xbox_series_s.png</Icon>
+				</state>
+				<state id="playing">
+					<Icon width="300" height="300">controller://driver/xbox_driver/icons/tabs/300x300/xbox_playing.png</Icon>
+					<Icon width="90" height="90">controller://driver/xbox_driver/icons/tabs/90x90/xbox_playing.png</Icon>
+					<Icon width="70" height="70">controller://driver/xbox_driver/icons/tabs/70x70/xbox_playing.png</Icon>
+				</state>
+			</display_icons>
+		</navigator_display_option>
+
+		<!-- Navigator Dynamic Icons: Proxy 5003 (Virtual Switcher) -->
+		<navigator_display_option proxybindingid="5003">
+			<display_icons>
+				<Icon width="300" height="300">controller://driver/xbox_driver/icons/300x300/xbox.png</Icon>
+				<Icon width="90" height="90">controller://driver/xbox_driver/icons/90x90/xbox.png</Icon>
+				<Icon width="70" height="70">controller://driver/xbox_driver/icons/70x70/xbox.png</Icon>
+			</display_icons>
+		</navigator_display_option>
+
+		<!-- Media Service Proxy Native UI Schema (Halo Remotes, Touchscreens, Mobile, Favorites) -->
+		<UI proxybindingid="5001">
+			<Icons>
+				<IconGroup id="Device">
+					<Icon width="300" height="300">controller://driver/xbox_driver/icons/300x300/xbox.png</Icon>
+					<Icon width="90" height="90">controller://driver/xbox_driver/icons/90x90/xbox.png</Icon>
+					<Icon width="70" height="70">controller://driver/xbox_driver/icons/70x70/xbox.png</Icon>
+				</IconGroup>
+			</Icons>
+			<BrandingIcon>Device</BrandingIcon>
+			<DeviceIcon>Device</DeviceIcon>
+			<Tabs>
+				<Tab>
+					<Name>Games</Name>
+					<ScreenId>Games</ScreenId>
+				</Tab>
+				<Tab>
+					<Name>Apps</Name>
+					<ScreenId>Apps</ScreenId>
+				</Tab>
+			</Tabs>
+			<Screens>
+				<ListScreenType Id="Games">
+					<DataCommand>
+						<Name>GetGames</Name>
+						<Type>PROTOCOL</Type>
+					</DataCommand>
+					<RequiresRefresh>true</RequiresRefresh>
+					<PaginationStyle>NONE</PaginationStyle>
+					<TitleProperty>name</TitleProperty>
+					<SubTitleProperty>detail</SubTitleProperty>
+					<ImageProperty>art</ImageProperty>
+					<DefaultAction>Launch</DefaultAction>
+					<ActionIds>Launch FavoriteToRoom</ActionIds>
+					<IsHeader>
+						<Property>is_header</Property>
+						<ValidValues>
+							<Value>true</Value>
+						</ValidValues>
+					</IsHeader>
+				</ListScreenType>
+				<ListScreenType Id="Apps">
+					<DataCommand>
+						<Name>GetApps</Name>
+						<Type>PROTOCOL</Type>
+					</DataCommand>
+					<RequiresRefresh>true</RequiresRefresh>
+					<PaginationStyle>NONE</PaginationStyle>
+					<TitleProperty>name</TitleProperty>
+					<SubTitleProperty>detail</SubTitleProperty>
+					<ImageProperty>art</ImageProperty>
+					<DefaultAction>Launch</DefaultAction>
+					<ActionIds>Launch FavoriteToRoom</ActionIds>
+					<IsHeader>
+						<Property>is_header</Property>
+						<ValidValues>
+							<Value>true</Value>
+						</ValidValues>
+					</IsHeader>
+				</ListScreenType>
+			</Screens>
+			<NowPlaying>
+				<DefaultAction>nothing</DefaultAction>
+				<TitleProperty>Title</TitleProperty>
+				<SubTitleProperty>SubTitle</SubTitleProperty>
+				<ImageProperty>ImageUrl</ImageProperty>
+				<LengthProperty>duration</LengthProperty>
+			</NowPlaying>
+			<Actions>
+				<Action>
+					<Id>Launch</Id>
+					<Name>Play</Name>
+					<Command>
+						<Name>Launch</Name>
+						<Type>PROTOCOL</Type>
+						<Params>
+							<Param>
+								<Name>id</Name>
+								<Value>FIRST_SELECTED</Value>
+							</Param>
+						</Params>
+					</Command>
+				</Action>
+				<Action>
+					<Id>FavoriteToRoom</Id>
+					<Name>Favorite To Room</Name>
+					<GeneratesRoomFavorite>true</GeneratesRoomFavorite>
+					<Command>
+						<Name>FavoriteToRoom</Name>
+						<Type>PROTOCOL</Type>
+						<Params>
+							<Param>
+								<Name>id</Name>
+								<Value>FIRST_SELECTED</Value>
+							</Param>
+						</Params>
+					</Command>
+				</Action>
+			</Actions>
+			<FavoriteCommand>
+				<Name>RecallFavorite</Name>
+				<Type>PROTOCOL</Type>
+				<Params>
+					<Param>
+						<Name>id</Name>
+						<Value>FIRST_SELECTED</Value>
+					</Param>
+				</Params>
+			</FavoriteCommand>
+			<Dashboard/>
+			<DriverNotifications/>
+		</UI>
+	</capabilities>
+
+	<connections>
+		<!-- Proxy Bindings -->
+		<connection>
+			<id>5001</id>
+			<facing>6</facing>
+			<connectionname>Xbox</connectionname>
+			<type>2</type>
+			<consumer>False</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>False</linelevel>
+			<classes>
+				<class>
+					<classname>MediaService</classname>
+				</class>
+			</classes>
+		</connection>
+		<connection>
+			<id>5002</id>
+			<facing>6</facing>
+			<connectionname>UIBUTTON</connectionname>
+			<type>2</type>
+			<consumer>False</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>False</linelevel>
+			<classes>
+				<class>
+					<classname>UIBUTTON</classname>
+				</class>
+			</classes>
+		</connection>
+		<connection>
+			<id>5003</id>
+			<facing>6</facing>
+			<connectionname>AVSWITCH</connectionname>
+			<type>2</type>
+			<consumer>False</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>True</linelevel>
+			<classes>
+				<class>
+					<classname>AVSWITCH</classname>
+				</class>
+			</classes>
+		</connection>
+
+		<!-- Hidden Internal Autobinds: 5001 (MSP) -> 5003 (Virtual Switcher) -->
+		<connection proxybindingid="5001">
+			<id>2002</id>
+			<facing>6</facing>
+			<connectionname>Xbox Video to Switcher</connectionname>
+			<type>5</type>
+			<consumer>False</consumer>
+			<audiosource>False</audiosource>
+			<videosource>True</videosource>
+			<linelevel>True</linelevel>
+			<hidden>True</hidden>
+			<classes>
+				<class>
+					<classname>HDMI</classname>
+					<autobind>True</autobind>
+					<idautobind>48931</idautobind>
+				</class>
+			</classes>
+		</connection>
+		<connection proxybindingid="5003">
+			<id>1002</id>
+			<facing>6</facing>
+			<connectionname>Switcher Video from Xbox</connectionname>
+			<type>5</type>
+			<consumer>True</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>True</linelevel>
+			<hidden>True</hidden>
+			<classes>
+				<class>
+					<classname>HDMI</classname>
+					<autobind>True</autobind>
+					<idautobind>48931</idautobind>
+				</class>
+			</classes>
+		</connection>
+		<connection proxybindingid="5001">
+			<id>4002</id>
+			<facing>6</facing>
+			<connectionname>Xbox Audio to Switcher</connectionname>
+			<type>6</type>
+			<consumer>False</consumer>
+			<audiosource>True</audiosource>
+			<videosource>False</videosource>
+			<linelevel>True</linelevel>
+			<hidden>True</hidden>
+			<classes>
+				<class>
+					<classname>HDMI</classname>
+					<autobind>True</autobind>
+					<idautobind>49931</idautobind>
+				</class>
+				<class>
+					<classname>DIGITAL_OPTICAL</classname>
+					<autobind>True</autobind>
+					<idautobind>49931</idautobind>
+				</class>
+				<class>
+					<classname>STEREO</classname>
+					<autobind>True</autobind>
+					<idautobind>49931</idautobind>
+				</class>
+			</classes>
+		</connection>
+		<connection proxybindingid="5003">
+			<id>3002</id>
+			<facing>6</facing>
+			<connectionname>Switcher Audio from Xbox</connectionname>
+			<type>6</type>
+			<consumer>True</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>True</linelevel>
+			<hidden>True</hidden>
+			<classes>
+				<class>
+					<classname>HDMI</classname>
+					<autobind>True</autobind>
+					<idautobind>49931</idautobind>
+				</class>
+				<class>
+					<classname>DIGITAL_OPTICAL</classname>
+					<autobind>True</autobind>
+					<idautobind>49931</idautobind>
+				</class>
+				<class>
+					<classname>STEREO</classname>
+					<autobind>True</autobind>
+					<idautobind>49931</idautobind>
+				</class>
+			</classes>
+		</connection>
+
+		<!-- Hidden Internal Autobind: 5002 (Xbox Controller Mini-App) -> 5003 (Virtual Switcher) -->
+		<connection proxybindingid="5002">
+			<id>3105</id>
+			<facing>6</facing>
+			<connectionname>Xbox Controller Video</connectionname>
+			<type>5</type>
+			<consumer>False</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>False</linelevel>
+			<hidden>True</hidden>
+			<classes>
+				<class>
+					<classname>RF_MINI_APP</classname>
+					<autobind>True</autobind>
+					<idautobind>47931</idautobind>
+				</class>
+			</classes>
+		</connection>
+		<connection proxybindingid="5003">
+			<id>3300</id>
+			<facing>6</facing>
+			<connectionname>Xbox Controller</connectionname>
+			<type>5</type>
+			<consumer>True</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>False</linelevel>
+			<hidden>True</hidden>
+			<classes>
+				<class>
+					<classname>RF_MINI_APP</classname>
+					<autobind>True</autobind>
+					<idautobind>47931</idautobind>
+				</class>
+			</classes>
+		</connection>
+
+		<!-- Integrator-Wired Physical AV Outputs on Virtual Switcher (5003) -->
+		<connection proxybindingid="5003">
+			<id>2000</id>
+			<facing>6</facing>
+			<connectionname>Video Out</connectionname>
+			<type>5</type>
+			<consumer>False</consumer>
+			<audiosource>False</audiosource>
+			<videosource>True</videosource>
+			<linelevel>True</linelevel>
+			<classes>
+				<class>
+					<classname>HDMI</classname>
+				</class>
+			</classes>
+		</connection>
+		<connection proxybindingid="5003">
+			<id>4000</id>
+			<facing>6</facing>
+			<connectionname>Audio Out</connectionname>
+			<type>6</type>
+			<consumer>False</consumer>
+			<audiosource>True</audiosource>
+			<videosource>False</videosource>
+			<linelevel>True</linelevel>
+			<classes>
+				<class>
+					<classname>DIGITAL_OPTICAL</classname>
+				</class>
+				<class>
+					<classname>STEREO</classname>
+				</class>
+			</classes>
+		</connection>
+	</connections>
+
+	<config>
+		<script file="driver.lua" jit="1" encryption="0"/>
+		<documentation file="www/documentation.html"/>
+		<tabs>
+			<tab name="Preview" file="remote/preview.html"/>
+		</tabs>
+
+		<properties>
+			<property>
+				<name>Driver Version</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default>2.0.0</default>
+			</property>
+			<property>
+				<name>Debug Mode</name>
+				<type>LIST</type>
+				<readonly>false</readonly>
+				<items>
+					<item>Off</item>
+					<item>Print</item>
+					<item>Log</item>
+					<item>Print and Log</item>
+				</items>
+				<default>Off</default>
+			</property>
+			<property>
+				<name>Debug Level</name>
+				<type>LIST</type>
+				<readonly>false</readonly>
+				<items>
+					<item>Error</item>
+					<item>Warn</item>
+					<item>Info</item>
+					<item>Debug</item>
+					<item>Trace</item>
+				</items>
+				<default>Info</default>
+			</property>
+
+			<property>
+				<name>Setup</name>
+				<type>LABEL</type>
+				<default>Setup</default>
+			</property>
+			<property>
+				<name>Xbox IP Address</name>
+				<type>STRING</type>
+				<readonly>false</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Console Name</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Console Model</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>OS Version</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Live ID</name>
+				<type>STRING</type>
+				<readonly>false</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Connection</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default>Disconnected</default>
+			</property>
+			<property>
+				<name>Power State</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default>Unknown</default>
+			</property>
+			<property>
+				<name>Current App</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Last Error</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+
+			<property>
+				<name>Microsoft Account</name>
+				<type>LABEL</type>
+				<default>Microsoft Account</default>
+			</property>
+			<property>
+				<name>OAuth Client ID Override</name>
+				<type>STRING</type>
+				<readonly>false</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Account</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default>Not signed in</default>
+			</property>
+			<property>
+				<name>Sign-In Code</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Sign-In URL</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Cloud Console</name>
+				<type>DYNAMIC_LIST</type>
+				<readonly>false</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Storage</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Storage Warning Below</name>
+				<type>LIST</type>
+				<readonly>false</readonly>
+				<items>
+					<item>Off</item>
+					<item>25 GB</item>
+					<item>50 GB</item>
+					<item>100 GB</item>
+					<item>150 GB</item>
+					<item>200 GB</item>
+					<item>300 GB</item>
+				</items>
+				<default>50 GB</default>
+			</property>
+			<property>
+				<name>Last Achievement</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+
+			<property>
+				<name>Gamers</name>
+				<type>LABEL</type>
+				<default>Gamers</default>
+			</property>
+			<property>
+				<name>Gamer 1</name>
+				<type>DYNAMIC_LIST</type>
+				<readonly>false</readonly>
+				<default>(None)</default>
+			</property>
+			<property>
+				<name>Gamer 1 Status</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Gamer 2</name>
+				<type>DYNAMIC_LIST</type>
+				<readonly>false</readonly>
+				<default>(None)</default>
+			</property>
+			<property>
+				<name>Gamer 2 Status</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Gamer 3</name>
+				<type>DYNAMIC_LIST</type>
+				<readonly>false</readonly>
+				<default>(None)</default>
+			</property>
+			<property>
+				<name>Gamer 3 Status</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+			<property>
+				<name>Gamer 4</name>
+				<type>DYNAMIC_LIST</type>
+				<readonly>false</readonly>
+				<default>(None)</default>
+			</property>
+			<property>
+				<name>Gamer 4 Status</name>
+				<type>STRING</type>
+				<readonly>true</readonly>
+				<default></default>
+			</property>
+
+			<property>
+				<name>Power</name>
+				<type>LABEL</type>
+				<default>Power</default>
+			</property>
+			<property>
+				<name>Power On Method</name>
+				<type>LIST</type>
+				<readonly>false</readonly>
+				<items>
+					<item>Network and Cloud</item>
+					<item>Network only</item>
+					<item>Cloud only</item>
+				</items>
+				<default>Network and Cloud</default>
+			</property>
+			<property>
+				<name>Room Off Turns Off Xbox</name>
+				<type>LIST</type>
+				<readonly>false</readonly>
+				<items>
+					<item>Yes</item>
+					<item>No</item>
+				</items>
+				<default>Yes</default>
+			</property>
+
+			<property>
+				<name>Rooms</name>
+				<type>LABEL</type>
+				<default>Rooms</default>
+			</property>
+			<property>
+				<name>Auto Room On</name>
+				<type>LIST</type>
+				<readonly>false</readonly>
+				<items>
+					<item>Off</item>
+					<item>On</item>
+				</items>
+				<default>Off</default>
+			</property>
+			<property>
+				<name>Auto Room Off</name>
+				<type>LIST</type>
+				<readonly>false</readonly>
+				<items>
+					<item>Disabled</item>
+					<item>Immediately</item>
+					<item>30 seconds</item>
+					<item>1 minute</item>
+					<item>5 minutes</item>
+					<item>10 minutes</item>
+				</items>
+				<default>Disabled</default>
+			</property>
+			<property>
+				<name>Auto Room(s) Select</name>
+				<type>DEVICE_SELECTOR</type>
+				<readonly>false</readonly>
+				<items>
+					<item>roomdevice.c4i</item>
+				</items>
+				<multiselect>true</multiselect>
+			</property>
+			<property>
+				<name>Opening Controls Turns On Room</name>
+				<type>LIST</type>
+				<readonly>false</readonly>
+				<items>
+					<item>Yes</item>
+					<item>No</item>
+				</items>
+				<default>Yes</default>
+			</property>
+			<property>
+				<name>Show Controller In Watch</name>
+				<type>LIST</type>
+				<readonly>false</readonly>
+				<items>
+					<item>Yes</item>
+					<item>No</item>
+				</items>
+				<default>Yes</default>
+			</property>
+		</properties>
+
+		<actions>
+			<action>
+				<name>Discover Consoles</name>
+				<command>Discover Consoles</command>
+				<sort_order>0</sort_order>
+			</action>
+			<action>
+				<name>Sign In</name>
+				<command>Sign In</command>
+				<sort_order>1</sort_order>
+			</action>
+			<action>
+				<name>Sign Out</name>
+				<command>Sign Out</command>
+				<sort_order>2</sort_order>
+			</action>
+			<action>
+				<name>Reconnect</name>
+				<command>Reconnect</command>
+				<sort_order>3</sort_order>
+			</action>
+			<action>
+				<name>Refresh Games and Apps</name>
+				<command>Refresh Games and Apps</command>
+				<sort_order>4</sort_order>
+			</action>
+			<action>
+				<name>Display Games and Apps</name>
+				<command>Display Games and Apps</command>
+				<sort_order>5</sort_order>
+			</action>
+			<action>
+				<name>Display Status</name>
+				<command>Display Status</command>
+				<sort_order>6</sort_order>
+			</action>
+			<action>
+				<name>Display Diagnostics</name>
+				<command>Display Diagnostics</command>
+				<sort_order>7</sort_order>
+			</action>
+			<action>
+				<name>Display Extended Diagnostics</name>
+				<command>Display Extended Diagnostics</command>
+				<sort_order>8</sort_order>
+			</action>
+			<action>
+				<name>Display Related Diagnostics</name>
+				<command>Display Related Diagnostics</command>
+				<sort_order>9</sort_order>
+			</action>
+		</actions>
+
+		<commands>
+			<command>
+				<name>Power On</name>
+				<description>Turn NAME on</description>
+			</command>
+			<command>
+				<name>Power Off</name>
+				<description>Turn NAME off</description>
+			</command>
+			<command>
+				<name>Power Toggle</name>
+				<description>Toggle power on NAME</description>
+			</command>
+			<command>
+				<name>Restart</name>
+				<description>Restart NAME</description>
+			</command>
+			<command>
+				<name>Go Home</name>
+				<description>Go to Home on NAME</description>
+			</command>
+			<command>
+				<name>Press Button</name>
+				<description>Press PARAM1 on NAME</description>
+				<params>
+					<param>
+						<name>Button</name>
+						<type>LIST</type>
+						<items>
+							<item>A</item>
+							<item>B</item>
+							<item>X</item>
+							<item>Y</item>
+							<item>Up</item>
+							<item>Down</item>
+							<item>Left</item>
+							<item>Right</item>
+							<item>View</item>
+							<item>Menu</item>
+							<item>Xbox button</item>
+							<item>LB</item>
+							<item>RB</item>
+							<item>LT</item>
+							<item>RT</item>
+							<item>LS</item>
+							<item>RS</item>
+						</items>
+						<default>A</default>
+					</param>
+				</params>
+			</command>
+			<command>
+				<name>Media Command</name>
+				<description>Send PARAM1 to NAME</description>
+				<params>
+					<param>
+						<name>Command</name>
+						<type>LIST</type>
+						<items>
+							<item>Play</item>
+							<item>Pause</item>
+							<item>Play/Pause</item>
+							<item>Stop</item>
+							<item>Next</item>
+							<item>Previous</item>
+							<item>Fast Forward</item>
+							<item>Rewind</item>
+							<item>Channel Up</item>
+							<item>Channel Down</item>
+						</items>
+						<default>Play/Pause</default>
+					</param>
+				</params>
+			</command>
+			<command>
+				<name>Launch App</name>
+				<description>Open PARAM1 on NAME</description>
+				<params>
+					<param>
+						<name>App</name>
+						<type>CUSTOM_SELECT:GetXboxAppsForProgramming</type>
+					</param>
+				</params>
+			</command>
+			<command>
+				<name>Send Text</name>
+				<description>Type PARAM1 on NAME</description>
+				<params>
+					<param>
+						<name>Text</name>
+						<type>STRING</type>
+						<default></default>
+					</param>
+					<param>
+						<name>Submit</name>
+						<type>LIST</type>
+						<items>
+							<item>True</item>
+							<item>False</item>
+						</items>
+						<default>True</default>
+					</param>
+				</params>
+			</command>
+			<command>
+				<name>Reconnect</name>
+				<description>Reconnect to NAME</description>
+			</command>
+		</commands>
+	</config>
+
+	<events>
+		<event><id>1</id><name>Console Woke</name><description>When NAME wakes up</description><sort_order>0</sort_order></event>
+		<event><id>2</id><name>Console Slept</name><description>When NAME goes to sleep</description><sort_order>1</sort_order></event>
+		<event><id>3</id><name>App Changed</name><description>When the active app or game changes on NAME</description><sort_order>2</sort_order></event>
+		<event><id>4</id><name>Game Started</name><description>When a game starts on NAME</description><sort_order>3</sort_order></event>
+		<event><id>5</id><name>Game Ended</name><description>When a game ends on NAME</description><sort_order>4</sort_order></event>
+		<event><id>6</id><name>Did Not Wake</name><description>When NAME fails to wake after a Power On request</description><sort_order>5</sort_order></event>
+		<event><id>7</id><name>Sign-In Problem</name><description>When NAME encounters a Microsoft Account sign-in or token refresh problem</description><sort_order>6</sort_order></event>
+		<event><id>8</id><name>Controls Tab Pressed</name><description>When the Xbox Controller UI is opened on NAME</description><sort_order>7</sort_order></event>
+		<event><id>9</id><name>Xbox Selected</name><description>When a room selects NAME</description><sort_order>8</sort_order></event>
+		<event><id>10</id><name>Playback Started</name><description>When media playback starts on NAME</description><sort_order>9</sort_order></event>
+		<event><id>11</id><name>Playback Paused</name><description>When media playback pauses on NAME</description><sort_order>10</sort_order></event>
+		<event><id>12</id><name>Playback Stopped</name><description>When media playback stops on NAME</description><sort_order>11</sort_order></event>
+		<event><id>13</id><name>Achievement Unlocked</name><description>When the signed-in account unlocks an achievement on NAME</description><sort_order>12</sort_order></event>
+		<event><id>14</id><name>Storage Low</name><description>When default install drive free space drops below threshold on NAME</description><sort_order>13</sort_order></event>
+		<event><id>15</id><name>Storage OK</name><description>When default install drive free space recovers above threshold on NAME</description><sort_order>14</sort_order></event>
+		<event><id>16</id><name>Gamer 1 Came Online</name><description>When Gamer 1 comes online on NAME</description><sort_order>15</sort_order></event>
+		<event><id>17</id><name>Gamer 1 Went Offline</name><description>When Gamer 1 goes offline on NAME</description><sort_order>16</sort_order></event>
+		<event><id>18</id><name>Gamer 1 Started Gaming</name><description>When Gamer 1 starts playing a game on NAME</description><sort_order>17</sort_order></event>
+		<event><id>19</id><name>Gamer 1 Stopped Gaming</name><description>When Gamer 1 stops playing a game on NAME</description><sort_order>18</sort_order></event>
+		<event><id>20</id><name>Gamer 2 Came Online</name><description>When Gamer 2 comes online on NAME</description><sort_order>19</sort_order></event>
+		<event><id>21</id><name>Gamer 2 Went Offline</name><description>When Gamer 2 goes offline on NAME</description><sort_order>20</sort_order></event>
+		<event><id>22</id><name>Gamer 2 Started Gaming</name><description>When Gamer 2 starts playing a game on NAME</description><sort_order>21</sort_order></event>
+		<event><id>23</id><name>Gamer 2 Stopped Gaming</name><description>When Gamer 2 stops playing a game on NAME</description><sort_order>22</sort_order></event>
+		<event><id>24</id><name>Gamer 3 Came Online</name><description>When Gamer 3 comes online on NAME</description><sort_order>23</sort_order></event>
+		<event><id>25</id><name>Gamer 3 Went Offline</name><description>When Gamer 3 goes offline on NAME</description><sort_order>24</sort_order></event>
+		<event><id>26</id><name>Gamer 3 Started Gaming</name><description>When Gamer 3 starts playing a game on NAME</description><sort_order>25</sort_order></event>
+		<event><id>27</id><name>Gamer 3 Stopped Gaming</name><description>When Gamer 3 stops playing a game on NAME</description><sort_order>26</sort_order></event>
+		<event><id>28</id><name>Gamer 4 Came Online</name><description>When Gamer 4 comes online on NAME</description><sort_order>27</sort_order></event>
+		<event><id>29</id><name>Gamer 4 Went Offline</name><description>When Gamer 4 goes offline on NAME</description><sort_order>28</sort_order></event>
+		<event><id>30</id><name>Gamer 4 Started Gaming</name><description>When Gamer 4 starts playing a game on NAME</description><sort_order>29</sort_order></event>
+		<event><id>31</id><name>Gamer 4 Stopped Gaming</name><description>When Gamer 4 stops playing a game on NAME</description><sort_order>30</sort_order></event>
+	</events>
+</devicedata>

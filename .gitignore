@@ -1,0 +1,16 @@
+# Build artifacts
+build/
+
+# OS & Python caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Lua coverage & local dev secrets/state
+luacov.*.out
+local/
+**/devkey.lua
+.xbox_c4_bridge*.json
